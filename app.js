@@ -4,8 +4,7 @@ const canvas = document.querySelector('#rose'), ctx = canvas.getContext('2d');
 const $ = id => document.getElementById(id);
 $('personalMessage').textContent = PERSONAL_MESSAGE;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let width=0,height=0,dpr=1,playing=false,paused=reduced,elapsed=0,last=0,rotation=.4,dragging=false,dragX=0,chapter=-1;
-let soundOn=false,audioContext,master,nextNote=0,noteIndex=0;
+let width=0,height=0,dpr=1,playing=false,elapsed=0,last=0,rotation=.4,dragging=false,dragX=0,chapter=-1;
 const points=[];
 // Layered cupped petals: each point becomes one depth-tested ASCII character.
 for(let layer=0;layer<5;layer++){
@@ -37,17 +36,13 @@ const scenes=[['A LITTLE SOMETHING FOR YOU','Some flowers last a moment.','This 
 function updateStory(){const ch=Math.min(3,Math.floor(elapsed/8));if(ch!==chapter){chapter=ch;const s=scenes[ch];$('chapter').textContent=s[0];$('line').textContent=s[1];$('detail').textContent=s[2];} $('progress').style.width=Math.min(100,elapsed/28*100)+'%';if(elapsed>=24){$('end').hidden=false;$('skip').hidden=true;}}
 function start(){playing=true;elapsed=0;chapter=-1;$('intro').hidden=true;$('story').hidden=false;$('end').hidden=true;$('skip').hidden=false;$('hint').textContent='Drag the rose to turn it. Stay as long as you like.';updateStory();}
 $('start').onclick=start;$('replay').onclick=start;
-$('pause').textContent=paused?'Resume':'Pause';
-$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Resume':'Pause';};
 $('skip').onclick=()=>{elapsed=24;updateStory();};
 $('letterButton').onclick=()=>{$('letter').showModal();};$('close').onclick=()=>{$('letter').close();};
 canvas.addEventListener('pointerdown',e=>{dragging=true;dragX=e.clientX;canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(dragging){rotation+=(e.clientX-dragX)*.012;dragX=e.clientX;}});
 canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
-$('sound').onclick=async()=>{audioContext??=new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();if(!master){master=audioContext.createGain();master.gain.value=.07;master.connect(audioContext.destination);}soundOn=!soundOn;master.gain.setTargetAtTime(soundOn?.07:0,audioContext.currentTime,.15);$('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));};
-function music(){if(!soundOn||!audioContext||paused||document.hidden)return;const now=audioContext.currentTime;if(now<nextNote)return;nextNote=now+.65;const notes=[261.63,329.63,392,523.25,440,392,329.63,293.66];const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.3,now+.025);gain.gain.exponentialRampToValueAtTime(.001,now+2.4);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+2.5);osc.onended=()=>{osc.disconnect();gain.disconnect();};}
 document.addEventListener('visibilitychange',()=>{last=0;});
-function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(document.hidden)return;if(!paused){if(!dragging)rotation+=dt*.28;if(playing)elapsed+=dt;}if(playing)updateStory();music();ctx.clearRect(0,0,width,height);
+function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(document.hidden)return;if(!reduced&&!dragging)rotation+=dt*.28;if(playing){elapsed+=dt;updateStory();}ctx.clearRect(0,0,width,height);
  const mobile=width<700,centerX=playing?width*.5:width*(mobile?.67:.73),centerY=playing?height*.40:height*(mobile?.62:.49);
  const scale=Math.min(width*(mobile?.23:.17),height*(playing?.125:.195));
  const cell=mobile?5.7:7, row=cell*1.45, cols=Math.ceil(width/cell), grid=new Map();

@@ -55,10 +55,3 @@ function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-las
 }
 requestAnimationFrame(frame);
 
-const cornerVideo = $('cornerVideo'), cornerClip = $('cornerClip');
-function syncClipState(){const active=!cornerVideo.paused;cornerClip.setAttribute('aria-label',active?'Pause ASCII video':'Play ASCII video');cornerClip.setAttribute('aria-pressed',String(active));}
-cornerVideo.addEventListener('play',syncClipState);
-cornerVideo.addEventListener('pause',syncClipState);
-cornerClip.onclick=()=>{if(cornerVideo.paused){cornerVideo.play().catch(syncClipState);}else{cornerVideo.pause();}};
-if(reduced){cornerVideo.autoplay=false;cornerVideo.pause();}
-syncClipState();

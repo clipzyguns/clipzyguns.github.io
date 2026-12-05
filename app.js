@@ -54,3 +54,11 @@ function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-las
  for(const p of grid.values()){const light=Math.max(.18,Math.min(1,p.light*(.7+(p.z+2)/9)));ctx.fillStyle=p.kind===1?`rgba(112,183,113,${light})`:`rgba(246,${Math.round(100+light*65)},${Math.round(155+light*48)},${light})`;ctx.fillText(chars[Math.min(9,Math.floor(light*10))],p.x*cell,p.y*row);}
 }
 requestAnimationFrame(frame);
+
+const cornerVideo = $('cornerVideo'), cornerClip = $('cornerClip');
+function syncClipState(){const active=!cornerVideo.paused;cornerClip.setAttribute('aria-label',active?'Pause ASCII video':'Play ASCII video');cornerClip.setAttribute('aria-pressed',String(active));}
+cornerVideo.addEventListener('play',syncClipState);
+cornerVideo.addEventListener('pause',syncClipState);
+cornerClip.onclick=()=>{if(cornerVideo.paused){cornerVideo.play().catch(syncClipState);}else{cornerVideo.pause();}};
+if(reduced){cornerVideo.autoplay=false;cornerVideo.pause();}
+syncClipState();

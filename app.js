@@ -34,7 +34,7 @@ function resize(){width=innerWidth;height=Math.max(innerHeight,width<700?600:650
 addEventListener('resize',resize);resize();
 const scenes=[['A LITTLE SOMETHING FOR YOU','Some flowers last a moment.','This one gets to stay.'],['EVERY LITTLE CHARACTER','A thousand tiny things.','Coming together to make something beautiful.'],['DECEMBER 10','Today belongs to you.','Make a wish, Karila.'],['WITH LOVE, ALWAYS','Happy birthday, Karila.','A little universe, just for you.']];
 function updateStory(){const ch=Math.min(3,Math.floor(elapsed/8));if(ch!==chapter){chapter=ch;const s=scenes[ch];$('chapter').textContent=s[0];$('line').textContent=s[1];$('detail').textContent=s[2];} $('progress').style.width=Math.min(100,elapsed/28*100)+'%';if(elapsed>=24){$('end').hidden=false;$('skip').hidden=true;}}
-function start(){playing=true;elapsed=0;chapter=-1;$('intro').hidden=true;$('story').hidden=false;$('end').hidden=true;$('skip').hidden=false;$('hint').textContent='Drag the rose to turn it. Stay as long as you like.';updateStory();}
+function start(){document.querySelector('.corner-clip').hidden=true;$('cornerVideo').pause();playing=true;elapsed=0;chapter=-1;$('intro').hidden=true;$('story').hidden=false;$('end').hidden=true;$('skip').hidden=false;$('hint').textContent='Drag the rose to turn it. Stay as long as you like.';updateStory();}
 $('start').onclick=start;$('replay').onclick=start;
 $('skip').onclick=()=>{elapsed=24;updateStory();};
 $('letterButton').onclick=()=>{$('letter').showModal();};$('close').onclick=()=>{$('letter').close();};

@@ -12,8 +12,13 @@ const bouquetArt = (() => {
    for(let p=0;p<count;p++)for(let ti=0;ti<=15;ti++)for(let si=0;si<=12;si++){
     const t=ti/15,s=si/12*2-1,a=p/count*TAU+layer*.66+flower*.9+s*.64*Math.sin(Math.PI*t/2);
     const r=.035+rad*Math.sin(t*1.48),z=.17*(1-t)+.12*Math.cos(s*1.8)*t-layer*.023;
-    blooms.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),z:cz+z,light:.4+.5*t+.10*Math.cos(s*2),kind:0,tone:flower%3});
+    blooms.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),z:cz+z,light:.23+.12*t+.55*Math.pow(t,8)+.08*Math.cos(s*2),kind:0,tone:flower%3});
    }
+  }
+  // Bright curling edges make each blossom read as a rose.
+  for(let arm=0;arm<3;arm++)for(let n=0;n<150;n++){
+   const t=n/149,a=arm/3*TAU+t*TAU*1.1+flower*.9,r=.035+.48*t;
+   blooms.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),z:cz+.22,light:.72+.22*t,kind:0,tone:flower%3});
   }
   for(let i=0;i<100;i++)for(let k=0;k<3;k++){
    const t=i/99;greenery.push({x:cx*t+(k-1)*.018,y:-2.05+(cy+2.05)*t,z:cz*t-.12,light:.55,kind:1});
@@ -27,12 +32,12 @@ const bouquetArt = (() => {
  for(let i=0;i<180;i++){
   const a=i/180*TAU;greenery.push({x:.43*Math.sin(a),y:-1.5+.15*Math.sin(a*2),z:.24,kind:0,light:.8,tone:2});
  }
- for(let i=0;i<2200;i++){
-  const origin=blooms[Math.floor(random()*blooms.length)],a=random()*TAU,elevation=random()*2-1,speed=1.1+random()*1.5;
-  const heartAngle=i/2200*TAU,fill=.32+.68*Math.sqrt(random());
+ for(let i=0;i<1100;i++){
+  const origin=blooms[Math.floor(random()*blooms.length)],a=random()*TAU,elevation=random()*2-1,speed=.7+random()*1.2;
+  const heartAngle=i/1100*TAU,fill=.32+.68*Math.sqrt(random());
   const hx=16*Math.pow(Math.sin(heartAngle),3)/9.8*fill;
   const hy=(13*Math.cos(heartAngle)-5*Math.cos(2*heartAngle)-2*Math.cos(3*heartAngle)-Math.cos(4*heartAngle))/9.8*fill+.22;
-  petals.push({...origin,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed*.75+.65,vz:elevation*1.7,hx,hy,hz:(random()-.5)*.22,phase:random()*TAU,size:.022+random()*.027,delay:random()*.75});
+  petals.push({...origin,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed*.5-.35,vz:elevation*1.7,hx,hy,hz:(random()-.5)*.22,phase:random()*TAU,size:.035+random()*.035,delay:random()*.75});
  }
  function render(ctx,w,h,time,reduced){
   const mobile=w<700,cell=mobile?3.8:4.4,line=cell*1.35,scale=Math.min(w/5.4,h*.108),cx=w/2,cy=h*.35;

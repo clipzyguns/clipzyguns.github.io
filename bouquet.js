@@ -62,7 +62,7 @@ const bouquetArt = (() => {
     const beat=settled&&!reduced?1+.035*Math.pow(Math.sin((time-14)*2.2),4):1;
     const x=px*(1-g)+p.hx*g*beat,y=py*(1-g)+p.hy*g*beat,z=pz*(1-g)+p.hz*g;
     const angle=p.phase+(reduced?0:flight*1.7)*(1-g),len=p.size*(1+.7*(1-g));
-    for(let k=-1;k<=1;k++)dot(x+Math.cos(angle)*len*k,y+Math.sin(angle)*len*k,z,p.kind,Math.min(1,p.light+.08),p.tone);
+    for(let k=-1;k<=1;k++)dot(x+Math.cos(angle)*len*k,y+Math.sin(angle)*len*k,z,p.kind,Math.min(1,.6+p.light*.4),p.tone);
    }
   }
   ctx.font=`${cell*1.4}px "Courier New",monospace`;ctx.textBaseline='top';

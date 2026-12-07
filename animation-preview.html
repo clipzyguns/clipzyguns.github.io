@@ -1,6 +1,56 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Karila · Animation preview</title><link rel="stylesheet" href="style.css?v=black-background-1"></head>
-<body><main id="experience"><canvas id="rose" aria-label="A pink rose drawn in ASCII characters, with a green stem and drifting petals"></canvas><header><a href="./" aria-label="Start again">for karila<span class="star">*</span></a><span>DECEMBER 10</span></header><section id="intro" class="overlay"><p class="eyebrow">something small for my pretty girl.</p><h1>A rose that<br>never fades<span>.</span></h1><p class="sub">just like us it will last forever.</p><button id="start" class="primary">Open your little universe <span>✧</span></button></section><section id="story" class="story" hidden aria-live="polite"><p id="chapter" class="eyebrow"></p><h2 id="line"></h2><p id="detail"></p></section><div id="end" class="end" hidden><button id="letterButton" class="primary">A note for you <span>♡</span></button><button id="replay" class="text-button">Watch again</button></div><div class="corner-clip" aria-hidden="true"><video id="cornerVideo" src="mirage-ascii-ahah.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Personal ASCII art video"></video></div><footer><span id="hint"></span><div class="controls"><button id="skip" hidden>Skip to birthday</button></div></footer><div class="progress" aria-hidden="true"><i id="progress"></i></div><dialog id="letter"><button id="close" aria-label="Close note">×</button><p class="eyebrow">DECEMBER 10 · JUST FOR YOU</p><h2>Happy birthday,<br><em>Karila.</em></h2><p id="personalMessage"></p><p class="signature">With love ♡</p></dialog></main><script src="bouquet.js?v=3"></script><script src="app-preview.js?v=1"></script><style>.preview-tools{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(560px,90%);padding:16px 20px;background:#130c12ed;border:1px solid #533142;border-radius:18px;z-index:20;color:#efdce4;font:13px Arial,sans-serif}.preview-buttons{display:flex;gap:18px;justify-content:center;margin-bottom:14px}.preview-buttons button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.preview-tools input{width:100%;accent-color:#ef9fba}.preview-tools label{display:block;text-align:center;margin-top:8px;font-size:12px;color:#a39ba5}#end,.story,footer,.progress{display:none!important}</style><aside class="preview-tools" aria-label="Animation preview controls"><div class="preview-buttons"><button id="previewReplay">Replay</button><button id="previewBouquet">Bouquet</button><button id="previewPetals">Petals</button><button id="previewHeart">Heart</button></div><input id="previewSeek" type="range" min="0" max="18" step=".05" value="0" aria-label="Animation time"><label id="previewPhase">Bouquet · playing</label></aside><script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000"><title>Karila · Animation preview</title><link rel="stylesheet" href="style.css?v=k-hearts-1"></head>
+<body><main id="experience"><canvas id="rose" aria-label="A pink rose drawn in ASCII characters, with a green stem and drifting petals"></canvas><div class="edge-hearts" aria-hidden="true"><pre class="edge-heart " style="--x:3%;--y:18%;--tilt:-12deg;--size:8px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart " style="--x:1.5%;--y:42%;--tilt:9deg;--size:7px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart " style="--x:4%;--y:66%;--tilt:-7deg;--size:8px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart " style="--x:94%;--y:20%;--tilt:12deg;--size:7px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart " style="--x:96%;--y:43%;--tilt:-10deg;--size:8px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart " style="--x:93%;--y:69%;--tilt:8deg;--size:7px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart edge-heart-extra" style="--x:28%;--y:10%;--tilt:-8deg;--size:7px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart edge-heart-extra" style="--x:68%;--y:9%;--tilt:10deg;--size:8px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart edge-heart-extra" style="--x:32%;--y:91%;--tilt:8deg;--size:7px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre><pre class="edge-heart edge-heart-extra" style="--x:76%;--y:90%;--tilt:-9deg;--size:8px"> .-. .-.
+(   '   )
+ \  <span>K</span>  /
+  \   /
+   \ /
+    V</pre></div><header><a href="./" aria-label="Start again">for karila<span class="star">*</span></a><span>DECEMBER 10</span></header><section id="intro" class="overlay"><p class="eyebrow">something small for my pretty girl.</p><h1>A rose that<br>never fades<span>.</span></h1><p class="sub">just like us it will last forever.</p><button id="start" class="primary">Open your little universe <span>✧</span></button></section><section id="story" class="story" hidden aria-live="polite"><p id="chapter" class="eyebrow"></p><h2 id="line"></h2><p id="detail"></p></section><div id="end" class="end" hidden><button id="letterButton" class="primary">A note for you <span>♡</span></button><button id="replay" class="text-button">Watch again</button></div><div class="corner-clip" aria-hidden="true"><video id="cornerVideo" src="mirage-ascii-ahah.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Personal ASCII art video"></video></div><footer><span id="hint"></span><div class="controls"><button id="skip" hidden>Skip to birthday</button></div></footer><div class="progress" aria-hidden="true"><i id="progress"></i></div><dialog id="letter"><button id="close" aria-label="Close note">×</button><p class="eyebrow">DECEMBER 10 · JUST FOR YOU</p><h2>Happy birthday,<br><em>Karila.</em></h2><p id="personalMessage"></p><p class="signature">With love ♡</p></dialog></main><script src="bouquet.js?v=3"></script><script src="app-preview.js?v=1"></script><style>.preview-tools{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(560px,90%);padding:16px 20px;background:#130c12ed;border:1px solid #533142;border-radius:18px;z-index:20;color:#efdce4;font:13px Arial,sans-serif}.preview-buttons{display:flex;gap:18px;justify-content:center;margin-bottom:14px}.preview-buttons button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}.preview-tools input{width:100%;accent-color:#ef9fba}.preview-tools label{display:block;text-align:center;margin-top:8px;font-size:12px;color:#a39ba5}#end,.story,footer,.progress{display:none!important}</style><aside class="preview-tools" aria-label="Animation preview controls"><div class="preview-buttons"><button id="previewReplay">Replay</button><button id="previewBouquet">Bouquet</button><button id="previewPetals">Petals</button><button id="previewHeart">Heart</button></div><input id="previewSeek" type="range" min="0" max="18" step=".05" value="0" aria-label="Animation time"><label id="previewPhase">Bouquet · playing</label></aside><script>
 start();
 const seek=document.getElementById('previewSeek'),phase=document.getElementById('previewPhase');
 function seekTo(t){elapsed=t;window.artPreviewPaused=true;seek.value=t;phase.textContent=(t<5?'Bouquet':t<9?'Petals':t<14?'Forming the heart':'Heart')+' · drag the slider or replay';}

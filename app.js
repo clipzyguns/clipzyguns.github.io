@@ -42,7 +42,8 @@ canvas.addEventListener('pointerdown',e=>{dragging=true;dragX=e.clientX;canvas.s
 canvas.addEventListener('pointermove',e=>{if(dragging){rotation+=(e.clientX-dragX)*.012;dragX=e.clientX;}});
 canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointercancel',()=>dragging=false);
 document.addEventListener('visibilitychange',()=>{last=0;});
-function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(document.hidden)return;if(!reduced&&!dragging)rotation+=dt*.28;if(playing){elapsed+=dt;updateStory();}ctx.clearRect(0,0,width,height);
+function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(document.hidden)return;if(!reduced&&!dragging)rotation+=dt*.28;if(playing){if(!window.artPreviewPaused)elapsed+=dt;updateStory();}ctx.clearRect(0,0,width,height);
+ if(playing){bouquetArt.render(ctx,width,height,elapsed,reduced);return;}
  const mobile=width<700,centerX=playing?width*.5:width*(mobile?.67:.73),centerY=playing?height*.40:height*(mobile?.62:.49);
  const scale=Math.min(width*(mobile?.23:.17),height*(playing?.125:.195));
  const cell=mobile?5.7:7, row=cell*1.45, cols=Math.ceil(width/cell), grid=new Map();

@@ -32,7 +32,7 @@ for(const [side,base,ang] of [[1,-1.35,.2],[-1,-.65,2.7],[1,-.2,1.6]]){
 }
 function resize(){width=innerWidth;height=Math.max(innerHeight,width<700?600:650);dpr=Math.min(devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
 addEventListener('resize',resize);resize();
-const scenes=[['A LITTLE SOMETHING FOR YOU','Some flowers last a moment.','This one gets to stay.'],['EVERY LITTLE CHARACTER','A thousand tiny things.','Coming together to make something beautiful.'],['DECEMBER 10','Today belongs to you.','Make a wish, Karila.'],['WITH LOVE, ALWAYS','Happy birthday, Karila.','A little universe, just for you.']];
+const scenes=[['A LITTLE SOMETHING FOR YOU','Some flowers for my pretty girl.','This one gets to stay, just like me.'],['EVERY LITTLE CHARACTER','A thousand tiny petals.','Coming together to show my love for you.'],['DECEMBER 10','Today belongs to you.','im so proud of you, my sweet girl.'],['WITH LOVE, ALWAYS','Happy birthday, Karila.','a bouquet of special flowers just for you.']];
 function updateStory(){const ch=Math.min(3,Math.floor(elapsed/8));if(ch!==chapter){chapter=ch;const s=scenes[ch];$('chapter').textContent=s[0];$('line').textContent=s[1];$('detail').textContent=s[2];} $('progress').style.width=Math.min(100,elapsed/28*100)+'%';if(elapsed>=24){$('end').hidden=false;$('skip').hidden=true;}}
 function start(){document.querySelector('.corner-clip').hidden=true;$('cornerVideo').pause();playing=true;elapsed=0;chapter=-1;$('intro').hidden=true;$('story').hidden=false;$('end').hidden=true;$('skip').hidden=false;updateStory();}
 $('start').onclick=start;$('replay').onclick=start;
